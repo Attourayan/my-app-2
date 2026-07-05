@@ -8,8 +8,12 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 import {
@@ -22,6 +26,8 @@ import {
   ChevronUp,
   SettingsIcon,
   User2,
+  ChevronDown,
+  ChevronDownIcon,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,6 +40,12 @@ import {
 } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
 
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "./ui/collapsible";
+
 const items = [
   { name: "Dashboard", url: "/", icon: HomeIcon },
   { name: "Profile", url: "/profile", icon: UserIcon },
@@ -44,24 +56,23 @@ const items = [
 
 const AppSideBar = () => {
   return (
-    <Sidebar  collapsible="icon"  >
+    <Sidebar collapsible="icon">
       {/* <SidebarHeader> */}
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
-              <Link href="/" >
+              <Link href="/">
                 <Image src={"/107.jpg"} alt="Logo" width={32} height={32} />
-                <span >My App</span>
+                <span>My App</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <SidebarSeparator /> 
+        <SidebarSeparator />
       </SidebarHeader>
 
-     
-    {/*  Side bar content  */}
+      {/*  Side bar content  */}
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Application</SidebarGroupLabel>
@@ -73,25 +84,103 @@ const AppSideBar = () => {
             <SidebarMenu>
               {items.map((item) => (
                 <SidebarMenuItem key={item.name}>
-                  <SidebarMenuButton asChild>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={item.name === "Dashboard"}
+                  >
                     <Link href={item.url}>
                       <item.icon />
                       <span>{item.name}</span>
                     </Link>
                   </SidebarMenuButton>
+                  {item.name === "Notifications" && (
+                    <SidebarMenuBadge>24</SidebarMenuBadge>
+                  )}
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+
+        {/* group action  */}
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Projects</SidebarGroupLabel>
+          <SidebarGroupAction>
+            <Plus /> <span className="sr-only">Add Project</span>
+          </SidebarGroupAction>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/">
+                    <CreditCardIcon className="mr-2 h-4 w-4" />
+                    <span>Project 1</span>
+                  </Link>
+                </SidebarMenuButton>
+                <SidebarMenuSub>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild>
+                      <Link href="/"> <Plus /> <span> </span> add project  </Link>
+                    </SidebarMenuSubButton>
+                       <SidebarMenuSubButton asChild>
+                      
+                      <Link href="/">  <CogIcon />  <span>manage project </span></Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                </SidebarMenuSub>
+
+                <SidebarMenuButton asChild>
+                  <Link href="/">
+                    <BellIcon className="mr-2 h-4 w-4" />
+                    <span>Project 2</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {/*  collapsible menu  */}
+
+        <Collapsible className="group/collapsible">
+          <SidebarGroup>
+            <SidebarGroupLabel asChild>
+              <CollapsibleTrigger>
+                Projects
+                <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </CollapsibleTrigger>
+            </SidebarGroupLabel>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link href="/projects/1">
+                        <CreditCardIcon className="mr-2 h-4 w-4" />
+                        <span>Project 1</span>
+                      </Link>
+                    </SidebarMenuButton>
+                    <SidebarMenuButton asChild>
+                      <Link href="/projects/2">
+                        <BellIcon className="mr-2 h-4 w-4" />
+                        <span>Project 2</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
       </SidebarContent>
 
-{/* <SidebarFooter> */}
- 
+      {/* <SidebarFooter> */}
+
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
- {/* <DropdownMenuAvatar /> */}
+            {/* <DropdownMenuAvatar /> */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton>
@@ -111,7 +200,6 @@ const AppSideBar = () => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
