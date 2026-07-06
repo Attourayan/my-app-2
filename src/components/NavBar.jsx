@@ -13,7 +13,7 @@ const NavBar = () => {
 
   const {toggleSidebar} = useSidebar()
   return (
-    <nav className=  "bg-gray-800 p-4 dark:bg-black   flex justify-between items-center">
+    <nav className=  "bg-background p-2 dark:bg-primary-foreground   flex justify-between items-center">
             {/* Left side bar */}
       <div className="text-gray-400">
          <SidebarTrigger/> 
