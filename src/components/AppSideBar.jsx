@@ -121,11 +121,16 @@ const AppSideBar = () => {
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton asChild>
-                      <Link href="/"> <Plus /> <span> </span> add project  </Link>
+                      <Link href="/">
+                        {" "}
+                        <Plus /> <span> </span> add project{" "}
+                      </Link>
                     </SidebarMenuSubButton>
-                       <SidebarMenuSubButton asChild>
-                      
-                      <Link href="/">  <CogIcon />  <span>manage project </span></Link>
+                    <SidebarMenuSubButton asChild>
+                      <Link href="/">
+                        {" "}
+                        <CogIcon /> <span>manage project </span>
+                      </Link>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                 </SidebarMenuSub>

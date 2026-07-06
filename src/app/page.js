@@ -1,13 +1,41 @@
+import { BarChartComponent } from "@/components/BarChart";
+import { ChartPieDonutText } from "@/components/ChartPieDonutText";
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-       home page  
-      </main>
-    </div>
+    <main className="p-2 bg-background dark:bg-background sm:items-start min-h-100">
+      <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 2xl:grid-cols-4 gap-4 ">
+        <div className="bg-primary dark:bg-primary-foreground rounded p-2">
+          <ChartPieDonutText />
+        </div>
+        <div className="bg-primary dark:bg-primary-foreground rounded p-2 lg:col-span-1">
+          <p>Content 2</p>
+        </div>
+        <div className="bg-primary dark:bg-primary-foreground rounded p-2 col-span-2  lg:col-span-2">
+         <BarChartComponent/>
+        </div>
+        <div className="bg-primary dark:bg-primary-foreground rounded p-2 lg:col-span-2">
+          <p>Content 4</p>
+        </div>
+        <div className="bg-primary dark:bg-primary-foreground rounded p-2">
+          <p>Content 5</p>
+        </div>
+        <div className="bg-primary dark:bg-primary-foreground rounded p-2">
+          <p>Content 6</p>
+        </div>
+        <div className="bg-primary dark:bg-primary-foreground rounded p-2">
+          <p>Content 7</p>
+        </div>
+        <div className="bg-primary dark:bg-primary-foreground rounded p-2">
+          <p>Content 8</p>
+        </div>
+        <div className="bg-primary dark:bg-primary-foreground rounded p-2 lg:col-span-2">
+          <p>Content 9</p>
+        </div>
+      </div>
+    </main>
   );
 }
