@@ -23,24 +23,20 @@ export function AlbumCard({ data }) {
               className="relative mx-auto w-full max-w-sm pt-0"
               key={album.id}
             >
-               
-                <Image
+               <div className="h-50  overflow-hidden rounded-t-md relative">
+                  <Image
                   src={album.url}
                   alt={album.title}
                   fill
                   className="relative z-20 aspect-video w-full object-cover hover:scale-105 transition-transform hover:brightness-60  duration-300"
                 />
-              
-
+               </div>
               <CardHeader>
                 <CardAction>
                   <Badge variant="secondary">Featured</Badge>
                 </CardAction>
                 <CardTitle>{album.title}</CardTitle>
-                <CardDescription>
-                  A practical talk on component APIs, accessibility, and
-                  shipping faster.
-                </CardDescription>
+              
               </CardHeader>
               <CardFooter>
                 <Button className="w-full">View Event</Button>
