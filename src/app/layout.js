@@ -37,7 +37,7 @@ const cookieStore = await cookies();
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex ">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>   
           <SidebarProvider defaultOpen={defaultOpen}>
             <AppSideBar />
             <main className="flex flex-1 flex-col ">
@@ -45,7 +45,7 @@ const cookieStore = await cookies();
               <div className="p-4  h-full">{children}</div>
             </main>
           </SidebarProvider>
-        </ThemeProvider>
+     </ThemeProvider> 
       </body>
     </html>
   );

@@ -45,14 +45,18 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "./ui/collapsible";
+import { sidebarLinks } from "@/lib/constants";
 
-const items = [
-  { name: "Dashboard", url: "/", icon: HomeIcon },
-  { name: "Profile", url: "/profile", icon: UserIcon },
-  { name: "Settings", url: "/settings", icon: CogIcon },
-  { name: "Billing", url: "/billing", icon: CreditCardIcon },
-  { name: "Notifications", url: "/notifications", icon: BellIcon },
-];
+  
+const Icons = {
+  HomeIcon: HomeIcon,
+  UserIcon: UserIcon,
+  CogIcon: CogIcon,
+  CreditCardIcon: CreditCardIcon,
+  BellIcon: BellIcon,
+};
+
+
 
 const AppSideBar = () => {
   return (
@@ -82,14 +86,16 @@ const AppSideBar = () => {
 
           <SidebarGroupContent>
             <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.name}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={item.name === "Dashboard"}
-                  >
+              {sidebarLinks.map((item) => {
+                const Icon = Icons[item.icon];
+                return (
+                  <SidebarMenuItem key={item.name}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={item.name === "Dashboard"}
+                    >
                     <Link href={item.url}>
-                      <item.icon />
+                      <Icon />
                       <span>{item.name}</span>
                     </Link>
                   </SidebarMenuButton>
@@ -97,7 +103,7 @@ const AppSideBar = () => {
                     <SidebarMenuBadge>24</SidebarMenuBadge>
                   )}
                 </SidebarMenuItem>
-              ))}
+              )})}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
