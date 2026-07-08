@@ -8,6 +8,10 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import React from "react";
 import { cookies } from "next/headers";
+import { DirectionProvider } from "@/components/ui/direction";
+import DirLanProvider from "@/components/providers/DirLanProvider";
+
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -32,13 +36,15 @@ const cookieStore = await cookies();
 
   return (
     <html
-      lang="en"
+    dir="rtl"
+      lang="ar"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+       <DirLanProvider>
       <body className="min-h-full flex ">
        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>   
-          <SidebarProvider defaultOpen={defaultOpen}>
+          <SidebarProvider defaultOpen={defaultOpen}    >
             <AppSideBar />
             <main className="flex flex-1 flex-col ">
               <NavBar />
@@ -47,6 +53,7 @@ const cookieStore = await cookies();
           </SidebarProvider>
      </ThemeProvider> 
       </body>
+     </DirLanProvider>
     </html>
   );
 }

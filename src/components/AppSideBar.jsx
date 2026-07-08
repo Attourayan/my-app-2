@@ -1,3 +1,5 @@
+"use client"; 
+
 import {
   Sidebar,
   SidebarContent,
@@ -46,6 +48,7 @@ import {
   CollapsibleTrigger,
 } from "./ui/collapsible";
 import { sidebarLinks } from "@/lib/constants";
+import { useLanguage } from "@/context/LanguageContext";
 
   
 const Icons = {
@@ -59,8 +62,9 @@ const Icons = {
 
 
 const AppSideBar = () => {
+  const { dir } = useLanguage();
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" side={dir === "rtl" ? "right" : "left"}>
       {/* <SidebarHeader> */}
       <SidebarHeader>
         <SidebarMenu>

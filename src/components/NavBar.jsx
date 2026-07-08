@@ -7,6 +7,7 @@ import { DropdownMenuAvatar } from "./DropdownMenuAvatar";
 import { ModeToggle } from "./ModeToggle";
 import { SidebarTrigger, useSidebar } from "./ui/sidebar";
 import { Button } from "./ui/button";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 
 const NavBar = () => {
@@ -29,6 +30,7 @@ const NavBar = () => {
         <Link href="/profile" className="capitalize">
           profile
         </Link>
+        <LanguageSwitcher />
         <ModeToggle  />
        <DropdownMenuAvatar/>
       </div>
