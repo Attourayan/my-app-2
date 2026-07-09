@@ -10,7 +10,7 @@ import React from "react";
 import { cookies } from "next/headers";
 import { DirectionProvider } from "@/components/ui/direction";
 import DirLanProvider from "@/components/providers/DirLanProvider";
-
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,8 +36,8 @@ const cookieStore = await cookies();
 
   return (
     <html
-    dir="rtl"
-      lang="ar"
+     
+      lang="en"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
@@ -49,6 +49,7 @@ const cookieStore = await cookies();
             <main className="flex flex-1 flex-col ">
               <NavBar />
               <div className="p-4  h-full">{children}</div>
+              <Footer/>
             </main>
           </SidebarProvider>
      </ThemeProvider> 
