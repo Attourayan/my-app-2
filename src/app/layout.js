@@ -2,8 +2,8 @@
 
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import NavBar from "@/components/NavBar";
-import AppSideBar from "@/components/AppSideBar";
+import NavBar from "@/components/navigation/NavBar";
+import AppSideBar from "@/components/navigation/AppSideBar";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import React from "react";

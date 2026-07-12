@@ -1,7 +1,9 @@
-import { AlbumCard } from "@/components/AlbumCard";
-import { BarChartComponent } from "@/components/BarChart";
-import { ChartPieDonutText } from "@/components/ChartPieDonutText";
-import { ChartRadialText } from "@/components/ChartRadialText";
+import { AlbumCard } from "@/components/home/AlbumCard";
+import { BarChartComponent } from "@/components/home/BarChart";
+import { ChartPieDonutText } from "@/components/home/ChartPieDonutText";
+import { ChartRadialText } from "@/components/home/ChartRadialText";
+import { Posts } from "@/components/home/Posts";
+import { Todos } from "@/components/home/Todos";
 import { albumData } from "@/lib/data";
  
 
@@ -22,11 +24,11 @@ export default function Home() {
          <AlbumCard   data={albumData}  />
         </div>
        
-        <div className="bg-ground dark:bg-primary-foreground rounded-lg p-2 lg:col-span-3">
-          <p>Content 6</p>
+        <div className="bg-ground dark:bg-primary-foreground rounded-lg p-2 lg:col-span-2">
+          <Posts/>
         </div>
-        <div className="bg-ground dark:bg-primary-foreground rounded-lg p-2">
-          <p>Content 7</p>
+        <div className="bg-ground dark:bg-primary-foreground rounded-lg p-2 lg:col-span-2">
+           <Todos/>
         </div>
         <div className="bg-ground dark:bg-primary-foreground rounded-lg p-2">
           <p>Content 8</p>

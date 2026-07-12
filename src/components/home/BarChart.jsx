@@ -15,7 +15,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "./ui/card";
+} from "../ui/card";
 
 const chartData = [
   { month: "January", desktop: 186, mobile: 80 },

@@ -2,11 +2,11 @@
 
 import { Moon, PanelsTopLeft } from "lucide-react";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { DropdownMenuAvatar } from "./DropdownMenuAvatar";
 import { ModeToggle } from "./ModeToggle";
-import { SidebarTrigger, useSidebar } from "./ui/sidebar";
-import { Button } from "./ui/button";
+import { SidebarTrigger, useSidebar } from "../ui/sidebar";
+import { Button } from "../ui/button";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 
