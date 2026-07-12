@@ -8,7 +8,7 @@ export const Posts = () => {
   return (
     <div className="flex flex-col gap-2 ">
       <h2 className="p-4 text-2xl">Posts</h2>
-      <ScrollArea className="h-[400px]  rounded-md border p-4">
+      <ScrollArea className="h-[500px]  rounded-md border p-4">
         {posts.map((post) => {
           return (
             <Card

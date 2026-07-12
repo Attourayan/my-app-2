@@ -14,9 +14,9 @@ const NavBar = () => {
 
   const {toggleSidebar} = useSidebar()
   return (
-    <nav className=  "bg-background p-2 dark:bg-primary-foreground   flex justify-between items-center">
+    <nav className=  "flex justify-between items-center sticky top-0 z-40 bg-background p-2 border border-sidebar-border   dark:bg-primary-foreground   ">
             {/* Left side bar */}
-      <div className="text-gray-400">
+      <div className="text-gray-400   ">
          <SidebarTrigger/> 
        {/* <Button  variant="online"  onClick={toggleSidebar}><PanelsTopLeft size={64} /></Button>*/}
         </div>

@@ -77,7 +77,7 @@ const AppSideBar = () => {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <SidebarSeparator />
+      
       </SidebarHeader>
 
       {/*  Side bar content  */}
