@@ -30,6 +30,7 @@ import {
   User2,
   ChevronDown,
   ChevronDownIcon,
+  Users,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -54,6 +55,7 @@ import { useLanguage } from "@/context/LanguageContext";
 const Icons = {
   HomeIcon: HomeIcon,
   UserIcon: UserIcon,
+  UsersIcon: Users,
   CogIcon: CogIcon,
   CreditCardIcon: CreditCardIcon,
   BellIcon: BellIcon,

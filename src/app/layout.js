@@ -46,9 +46,9 @@ const cookieStore = await cookies();
        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>   
           <SidebarProvider defaultOpen={defaultOpen}    >
             <AppSideBar />
-            <main className="flex flex-1 flex-col ">
+            <main className="flex flex-1 flex-col bg-background dark:bg-secondary">
               <NavBar />
-              <div className="p-4  h-full">{children}</div>
+              <div className="p-1/2  h-full">{children}</div>
               <Footer/>
             </main>
           </SidebarProvider>

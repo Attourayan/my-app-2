@@ -1,14 +1,16 @@
-import React from 'react'
 
- const Profile = () => {
+
+const Profile = () => {
   return (
-        <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-         Profile page
-      </main>
-    </div>
-  )
-}
+   <main className="p-1  sm:items-start min-h-100">
+      <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 2xl:grid-cols-4 gap-4 ">
+        <div className="bg-primary-foreground dark:bg-primary-foreground rounded-sm p-2 col-span-2 lg:col-span-3">
+         <p>Content 1</p>
+        </div>
+      </div>
+    </main>
+   
+  );
+};
 
-
-export default Profile
+export default Profile;

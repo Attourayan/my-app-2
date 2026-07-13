@@ -10,15 +10,15 @@ import {
 } from "@/components/ui/card";
 import Image from "next/image";
 import { AlbumDetails } from "./albumDetails";
-
-export function AlbumCard({ data }) {
+import { albumData } from "@/lib/data";
+export function AlbumCard() {
   // console.log("AlbumCard data:", albums); // Log the data to check its structure
 
   return (
     <div className="flex flex-col items-center justify-center w-full border rounded-lg p-2 bg-ground dark:bg-primary-foreground dark:border-primary-foreground">
       <h2 className="p-4 text-2xl">list album </h2>
       <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 2xl:grid-cols-4 gap-4  w-full">
-        {data.map((album) => {
+        {albumData.map((album) => {
           return (
             <Card
               className="relative mx-auto w-full max-w-sm pt-0"
